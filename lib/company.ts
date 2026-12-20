@@ -1,9 +1,26 @@
+
 export const company = {
-  name: 'Blue Planet International',
-  address: '206, Tower-A, Sky Harmony, Harni Road, Vadodara, Gujarat 390022, India',
-  phone: '+91 99090 09830',
+  name: 'Blue Planet International Pvt. Ltd.',
+  shortName: 'Blue Planet International',
+  address:
+    'Malav-Kalol Road, Malav Kalol, Panchamahal, Gujarat, India - 389310',
+  region: 'Panchamahal, Gujarat · India',
+  postalAddress: {
+    streetAddress: 'Malav-Kalol Road, Malav Kalol',
+    addressLocality: 'Panchamahal',
+    addressRegion: 'Gujarat',
+    postalCode: '389310',
+    addressCountry: 'IN',
+  },
+  mapsUrl:
+    'https://maps.google.com/?q=Malav-Kalol+Road,+Malav+Kalol,+Panchamahal,+Gujarat,+India+389310',
+  phone: '+91 9537148007',
+  phoneHref: 'tel:+919537148007',
   email: 'info@blueplanetintl.com',
-  whatsapp: '919909009830',
+  emailHref: 'mailto:info@blueplanetintl.com',
+  whatsapp: '919537148007',
+  whatsappUrl: 'https://wa.me/919537148007',
+  domain: 'https://www.blueplanetintl.com',
   tagline: 'Connecting Harvests to the World.',
 } as const
 

@@ -3,7 +3,11 @@ import Link from 'next/link'
 import { ArrowUpRight, ClipboardCheck, PackageCheck, Ship, Sprout, ScanSearch, FileText } from 'lucide-react'
 import { PageIntro } from '@/components/page-intro'
 
-export const metadata: Metadata = { title: 'Infrastructure & Process | Blue Planet International', description: 'Explore Blue Planet International’s sourcing, product handling, packaging and export coordination approach.' }
+export const metadata: Metadata = {
+  title: 'Infrastructure & Process',
+  description: 'Explore Blue Planet International’s sourcing, product handling, packaging and export coordination approach.',
+  alternates: { canonical: '/infrastructure' },
+}
 const steps = [{title:'Sourcing',description:'Products are sourced from farmers and agricultural regions, according to the company’s published overview.',icon:Sprout},{title:'Selection',description:'Product and variety requirements are discussed with the buyer before an order is confirmed.',icon:ScanSearch},{title:'Quality inspection',description:'The company describes a focus on quality and product checks across sourcing and processing.',icon:ClipboardCheck},{title:'Packaging',description:'Packaging requirements are agreed for the product and buyer order.',icon:PackageCheck},{title:'Documentation',description:'Export documentation is coordinated as part of the shipment process.',icon:FileText},{title:'Shipment',description:'Logistics are arranged to support bulk supply and international delivery.',icon:Ship}]
 export default function InfrastructurePage() {
   return <main><PageIntro eyebrow="Infrastructure & process" title="Care through every handoff." description="A practical view of sourcing, product handling and export coordination—from first requirements to shipment." image="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&w=2000&q=85"/>

@@ -2,16 +2,17 @@
 
 import { useState } from 'react'
 import { ComposableMap, Geographies, Geography, Marker, ZoomableGroup } from 'react-simple-maps'
+import worldAtlas from 'world-atlas/countries-110m.json'
 
-const geographyUrl = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'
+const worldGeography = worldAtlas as unknown as Parameters<typeof Geographies>[0]['geography']
 
 export function WorldMap({ compact = false }: { compact?: boolean }) {
   const [showOrigin, setShowOrigin] = useState(true)
   return <div className={`relative overflow-hidden border border-[var(--line)] bg-[var(--sand)] p-3 md:p-6 ${compact ? 'max-h-[390px]' : ''}`}>
-    <div className="absolute left-6 top-6 z-10 max-w-[180px]"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[var(--muted)]">Sourcing origin</p><p className="mt-1 font-display text-2xl text-[var(--forest)]">India</p></div>
-    <ComposableMap projectionConfig={{ scale: compact ? 125 : 150 }} aria-label="World map showing India as the sourcing origin">
+    <div className="pointer-events-none absolute left-4 top-4 z-10 max-w-[180px] md:left-6 md:top-6"><p className="text-[10px] font-bold uppercase tracking-[.16em] text-[var(--muted)]">Sourcing origin</p><p className="mt-1 font-display text-2xl text-[var(--forest)]">India</p></div>
+    <ComposableMap projectionConfig={{ scale: compact ? 125 : 150 }} className="h-auto w-full" aria-label="World map showing India as the sourcing origin">
       <ZoomableGroup center={[0, 14]} minZoom={1} maxZoom={4}>
-        <Geographies geography={geographyUrl}>{({ geographies }) => geographies.map((geo) => <Geography key={geo.rsmKey} geography={geo} fill="#d8d7cc" stroke="#f5f2e9" strokeWidth={0.55} style={{ outline: 'none' }} className="world-geography"/>)}</Geographies>
+        <Geographies geography={worldGeography}>{({ geographies }) => geographies.map((geo) => <Geography key={geo.rsmKey} geography={geo} fill="#d8d7cc" stroke="#f5f2e9" strokeWidth={0.55} style={{ outline: 'none' }} className="world-geography"/>)}</Geographies>
         {showOrigin && <Marker coordinates={[78.9629, 20.5937]}><circle r={8} fill="#d5ad68" stroke="#123d32" strokeWidth={2}/><circle r={17} fill="none" stroke="#123d32" strokeWidth={1} opacity={0.35}/></Marker>}
       </ZoomableGroup>
     </ComposableMap>

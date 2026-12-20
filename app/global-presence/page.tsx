@@ -4,7 +4,11 @@ import { WorldMap } from '@/components/world-map'
 import { ArrowRight, Globe2 } from 'lucide-react'
 import Link from 'next/link'
 
-export const metadata: Metadata = { title: 'Global Presence | Blue Planet International', description: 'Discover Blue Planet International’s Indian sourcing base and global trade focus.' }
+export const metadata: Metadata = {
+  title: 'Global Presence',
+  description: 'Discover Blue Planet International’s Indian sourcing base and global trade focus.',
+  alternates: { canonical: '/global-presence' },
+}
 
 export default function GlobalPresencePage() {
   return <main><PageIntro eyebrow="Global presence" title="An Indian origin. A global outlook." description="Blue Planet International connects agricultural products from India with buyers in international markets." image="https://images.unsplash.com/photo-1494412519320-aa613dfb7738?auto=format&fit=crop&w=2000&q=85"/>
