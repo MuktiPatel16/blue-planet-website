@@ -2,6 +2,7 @@
 'use client'
 
 import Link from 'next/link'
+import Image from 'next/image'
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
@@ -14,7 +15,6 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
 
-  // Product detail pages start with a light ivory background rather than a dark hero banner.
   const isLightTop = pathname.startsWith('/products/') && pathname !== '/products'
 
   useEffect(() => {
@@ -47,18 +47,25 @@ export function SiteHeader() {
   return (
     <header className={`site-header ${scrolled || open || isLightTop ? 'is-scrolled' : ''}`}>
       <div className="container-wide header-inner">
+
+        {/* Company Logo */}
         <Link
           href="/"
-          className="flex shrink-0 items-center gap-3"
+          className="flex shrink-0 items-center"
           aria-label="Blue Planet International home"
         >
-          <span className="brand-mark">B</span>
-          <span className="flex flex-col leading-tight">
-            <span className="font-display text-[17px] tracking-wide">BLUE PLANET</span>
-            <span className="mt-1 text-[8px] font-semibold tracking-[.25em]">
-              INTERNATIONAL
-            </span>
-          </span>
+          <Image
+            src={
+              scrolled || open || isLightTop
+                ? '/blue-planet-logo.png'
+                : '/blue-planet-logo-light.png'
+            }
+            alt="Blue Planet International"
+            width={240}
+            height={64}
+            priority
+            className="h-12 w-auto object-contain sm:h-14"
+          />
         </Link>
 
         <nav
